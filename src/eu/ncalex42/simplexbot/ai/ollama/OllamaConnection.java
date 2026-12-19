@@ -173,4 +173,21 @@ public class OllamaConnection {
         final JSONObject responseJson = new JSONObject(response);
         return responseJson.getString(OllamaConstants.RESPONSE_KEY);
     }
+
+    public static String sanitizeLlmOutput(String llmOutput, String secretPromptMarker) {
+
+        llmOutput = (null == llmOutput) ? "" : llmOutput;
+        secretPromptMarker = (null == secretPromptMarker) ? "" : secretPromptMarker;
+
+        final String[] llmOutputSplit = llmOutput.split("</think>");
+        final String llmOutputWithoutThinking = llmOutputSplit[llmOutputSplit.length - 1];
+
+        final String sanitizedLlmOutput = llmOutputWithoutThinking.replace(secretPromptMarker, "").strip();
+
+        if (sanitizedLlmOutput.replaceAll("(?U)[\\p{C}\\s]", "").isEmpty()) {
+            return "";
+        }
+
+        return sanitizedLlmOutput;
+    }
 }

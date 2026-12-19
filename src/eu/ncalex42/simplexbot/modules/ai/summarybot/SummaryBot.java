@@ -552,12 +552,11 @@ public class SummaryBot implements Runnable {
     }
 
     private String sanitizeAiResponse(String aiResponse) {
-        final String[] aiResponseSplit = aiResponse.split("</think>");
-        final String aiResponseWithoutThinking = aiResponseSplit[aiResponseSplit.length - 1];
-        return aiResponseWithoutThinking.replace(secretPromptMarker, "").replaceAll("\n\\s*\\* ", "\n - ").strip();
+        return OllamaConnection.sanitizeLlmOutput(aiResponse, secretPromptMarker).replaceAll("\n\\s*\\* ", "\n - ");
     }
 
     private boolean shouldRunDaily() {
+
         if (checkWeekdays(weekdaysToRunDaily) && checkHours(hoursToRunDaily)
                 && checkLastRun(lastRunHourDaily, lastRunDateDaily)) {
             lastRunDateDaily = TimeUtil.getDate();
@@ -568,6 +567,7 @@ public class SummaryBot implements Runnable {
     }
 
     private boolean shouldRunWeekly() {
+
         if (checkWeekdays(weekdaysToRunWeekly) && checkHours(hoursToRunWeekly)
                 && checkLastRun(lastRunHourWeekly, lastRunDateWeekly)) {
             lastRunDateWeekly = TimeUtil.getDate();
