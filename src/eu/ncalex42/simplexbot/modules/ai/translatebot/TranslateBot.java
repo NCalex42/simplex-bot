@@ -426,9 +426,7 @@ public class TranslateBot implements Runnable {
 
     private String sanitizeAiResponse(String aiResponse) {
 
-        final String[] aiResponseSplit = aiResponse.split("</think>");
-        final String aiResponseWithoutThinking = aiResponseSplit[aiResponseSplit.length - 1];
-        String sanitizedAiResponse = aiResponseWithoutThinking.replace(secretPromptMarker, "").strip();
+        String sanitizedAiResponse = OllamaConnection.sanitizeLlmOutput(aiResponse, secretPromptMarker);
         sanitizedAiResponse = sanitizedAiResponse.equals("<empty/nothing>") ? "" : sanitizedAiResponse;
         sanitizedAiResponse = sanitizedAiResponse.equals("<translated text>") ? "" : sanitizedAiResponse;
         return sanitizedAiResponse;

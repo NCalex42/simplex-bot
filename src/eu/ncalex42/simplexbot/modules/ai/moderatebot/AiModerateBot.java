@@ -473,10 +473,7 @@ public class AiModerateBot implements Runnable {
 
     private String sanitizeAiResponse(String aiResponse) {
 
-        final String[] aiResponseSplit = aiResponse.split("</think>");
-        final String aiResponseWithoutThinking = aiResponseSplit[aiResponseSplit.length - 1];
-        final String sanitizedAiResponse = aiResponseWithoutThinking.replace(secretPromptMarker, "").strip();
-        return sanitizedAiResponse;
+        return OllamaConnection.sanitizeLlmOutput(aiResponse, secretPromptMarker);
     }
 
     private int retrieveEvaluation(String aiResponse, String model, String prompt) {
